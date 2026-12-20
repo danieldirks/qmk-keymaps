@@ -46,7 +46,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
      * +-----------------------------+
      */
     [_FN] = LAYOUT_numpad_6x5(
-        RGB_TOG,  _______,  _______,  _______,  QK_BOOT,
+        RM_TOGG,  _______,  _______,  _______,  QK_BOOT,
         _______,  _______,  _______,  _______,  _______,
         _______,  _______,  _______,  _______,  _______,
         _______,  _______,  _______,  _______,
@@ -57,6 +57,6 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 #if defined(ENCODER_MAP_ENABLE)
 const uint16_t PROGMEM encoder_map[][NUM_ENCODERS][NUM_DIRECTIONS] = {
     [_BASE] = { ENCODER_CCW_CW(KC_ZOUT, KC_ZOIN) },
-    [_FN]   = { ENCODER_CCW_CW(RGB_VAD, RGB_VAI) },
+    [_FN]   = { ENCODER_CCW_CW(RM_VALD, RM_VALU) },
 };
 #endif // ENCODER_MAP_ENABLE
