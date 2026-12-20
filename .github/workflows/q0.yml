@@ -1,0 +1,65 @@
+name: Build Keychron Q0 firmware
+
+on:
+  push:
+    paths:
+      - q0/**
+      - user/**
+      - Makefile
+      - .gitmodules
+      - qmk_firmware
+      - .github/workflows/**
+  pull_request:
+    paths:
+      - q0/**
+      - user/**
+      - Makefile
+      - .gitmodules
+      - qmk_firmware
+      - .github/workflows/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  build:
+    name: q0
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          submodules: recursive
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends \
+            build-essential git unzip wget zip \
+            python3 python3-venv \
+            binutils-avr gcc-avr avr-libc \
+            binutils-arm-none-eabi gcc-arm-none-eabi libnewlib-arm-none-eabi \
+            avrdude dfu-programmer dfu-util \
+            libhidapi-hidraw0 libusb-dev
+
+      - name: Install Python dependencies
+        run: |
+          python3 -m venv "$RUNNER_TEMP/qmk-venv"
+          "$RUNNER_TEMP/qmk-venv/bin/python" -m pip install --upgrade pip
+          "$RUNNER_TEMP/qmk-venv/bin/python" -m pip install -r qmk_firmware/requirements.txt qmk
+          echo "$RUNNER_TEMP/qmk-venv/bin" >> "$GITHUB_PATH"
+
+      - name: Build firmware
+        run: make q0
+
+      - name: Upload firmware
+        uses: actions/upload-artifact@v7
+        with:
+          name: q0-plus-firmware
+          path: |
+            build/**/*.bin
+            build/**/*.hex
+            build/**/*.uf2
+          if-no-files-found: error
