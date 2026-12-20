@@ -34,7 +34,7 @@ qmk_firmware:
 $(KEYBOARDS): qmk_firmware
 	rm -rf ./qmk_firmware/keyboards/$(IDENTIFIER_$@)/keymaps/$(USERNAME)
 	rm -rf ./qmk_firmware/users/$(USERNAME)
-	mkdir -p ./build
+	mkdir -p ./build ./qmk_firmware/keyboards/$(IDENTIFIER_$@)/keymaps ./qmk_firmware/users
 
 	cp -r $(shell pwd)/$(@) ./qmk_firmware/keyboards/$(IDENTIFIER_$@)/keymaps/$(USERNAME)
 	cp -r $(shell pwd)/user ./qmk_firmware/users/$(USERNAME)
